@@ -8,3 +8,11 @@ Currently, I'm only using this for blogging; however, with the beauty of this te
 
 Make changes on `develop` and merge them into `main` through a pull request.
 Production deployments are triggered from `main`.
+
+## Music collections
+
+The permanent `/m` route renders the collection configured in `src/data/music.ts`.
+Set each track's `url` to its listening link; tracks without a URL are shown as
+unavailable. Edit or reorder the track entries there without changing the
+component. To create another collection, add data using the `MusicCollection`
+type and render `src/components/MusicCollection.astro` from a new page.

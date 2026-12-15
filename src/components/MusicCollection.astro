@@ -1,0 +1,395 @@
+---
+import type { MusicCollection } from '@/data/music'
+
+interface Props {
+  collection: MusicCollection
+}
+
+const { collection } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="theme-color"
+      content="#f5f1e8"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#172b28"
+      media="(prefers-color-scheme: dark)"
+    />
+    <title>{collection.title}</title>
+    <meta name="description" content={collection.subtitle} />
+  </head>
+  <body>
+    <main class="collection">
+      <header class="intro">
+        <div class="record" aria-hidden="true">
+          <div class="record-label"><span></span></div>
+        </div>
+        <p class="eyebrow"><span></span> A LITTLE COLLECTION <span></span></p>
+        <h1>{collection.title}</h1>
+        <p class="subtitle">{collection.subtitle}</p>
+      </header>
+
+      <ul class="tracks" aria-label="Music collection">
+        {
+          collection.tracks.map((track) => {
+            const Card = track.url ? 'a' : 'div'
+            return (
+              <li>
+                <Card
+                  class:list={['track', { unavailable: !track.url }]}
+                  href={track.url || undefined}
+                  aria-disabled={!track.url ? 'true' : undefined}
+                  style={`--emoji-bg: ${track.color}; --emoji-bg-dark: ${track.darkColor}`}
+                >
+                  <span class="track-emoji" aria-hidden="true">
+                    {track.emoji}
+                  </span>
+                  <span class="track-copy">
+                    <span class="track-label">{track.label}</span>
+                    <span class="track-title">{track.title}</span>
+                    {!track.url && (
+                      <span class="availability">Link coming soon</span>
+                    )}
+                  </span>
+                  <span class="play" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M5.5 3.2a.6.6 0 0 1 .91-.51l6.16 4.8a.65.65 0 0 1 0 1.02l-6.16 4.8a.6.6 0 0 1-.91-.51z" />
+                    </svg>
+                  </span>
+                </Card>
+              </li>
+            )
+          })
+        }
+      </ul>
+
+      <footer>
+        <div class="waveform" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span
+          ></span><span></span><span></span><span></span><span></span><span
+          ></span><span></span><span></span><span></span><span></span><span
+          ></span><span></span><span></span><span></span><span></span><span
+          ></span>
+        </div>
+        <p>{collection.footer}</p>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(html) {
+    color-scheme: light dark;
+    background: #f5f1e8;
+  }
+
+  :global(body) {
+    --ink: #294b46;
+    --muted: #64736a;
+    --card: #fffcf6;
+    --edge: #e8dfd0;
+    --gold: #a17d47;
+    margin: 0;
+    color: var(--ink);
+    background-color: #f5f1e8;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  .collection {
+    width: min(100% - 2.5rem, 34rem);
+    margin: 0 auto;
+    padding: 3.75rem 0 3rem;
+  }
+
+  .intro {
+    text-align: center;
+    animation: arrive 800ms ease-out both;
+  }
+
+  .record {
+    display: grid;
+    place-items: center;
+    width: 10.5rem;
+    aspect-ratio: 1;
+    margin: 0 auto 2.4rem;
+    border: 1px solid #4d5751;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle,
+        transparent 0 29%,
+        #ffffff12 30%,
+        transparent 31%
+      ),
+      repeating-radial-gradient(
+        circle,
+        #202c29 0 1px,
+        #121b19 2px 3px,
+        #28332f 4px 5px
+      );
+    box-shadow:
+      0 16px 27px #293e3326,
+      inset 0 0 0 5px #111b19,
+      inset 0 0 0 6px #56625a;
+    animation: spin 24s linear infinite;
+  }
+
+  .record-label {
+    display: grid;
+    place-items: center;
+    width: 31%;
+    aspect-ratio: 1;
+    border: 1px solid #e6c992;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ecd7ad, #c59d62);
+    box-shadow: 0 0 0 4px #202a26;
+  }
+
+  .record-label span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #263b34;
+  }
+
+  .eyebrow,
+  .track-label,
+  .availability {
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: var(--gold);
+    font-size: 0.6rem;
+  }
+
+  .eyebrow span {
+    width: 1.5rem;
+    height: 1px;
+    background: #d5b47b;
+  }
+
+  h1 {
+    margin: 0.9rem 0 0.65rem;
+    font-size: clamp(2.35rem, 9vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .tracks {
+    display: grid;
+    gap: 0.85rem;
+    margin: 2.8rem 0 0;
+    padding: 0;
+    list-style: none;
+    animation: arrive 900ms 120ms ease-out both;
+  }
+
+  .track {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 6rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--edge);
+    border-radius: 1rem;
+    color: inherit;
+    background: var(--card);
+    box-shadow: 0 5px 18px #3f4b360a;
+    text-decoration: none;
+    transition:
+      transform 250ms ease,
+      box-shadow 250ms ease,
+      border-color 250ms ease;
+  }
+
+  a.track:hover {
+    transform: translateY(-3px);
+    border-color: #d5b47b;
+    box-shadow: 0 10px 24px #3f4b3617;
+  }
+
+  a.track:focus-visible {
+    outline: 3px solid #a17d47;
+    outline-offset: 3px;
+  }
+
+  .track-emoji {
+    display: grid;
+    flex: 0 0 3.9rem;
+    place-items: center;
+    height: 3.9rem;
+    border-radius: 0.7rem;
+    background: var(--emoji-bg);
+    font-size: 1.65rem;
+  }
+
+  .track-copy {
+    display: grid;
+    flex: 1;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .track-label {
+    color: var(--gold);
+    font-size: 0.6rem;
+  }
+
+  .track-title {
+    font-size: clamp(1.05rem, 4vw, 1.2rem);
+    line-height: 1.25;
+  }
+
+  .availability {
+    color: var(--muted);
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .play {
+    display: grid;
+    flex: 0 0 2.35rem;
+    place-items: center;
+    height: 2.35rem;
+    border: 1px solid #d5b47b;
+    border-radius: 50%;
+    color: var(--ink);
+  }
+
+  .play svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    margin-left: 2px;
+  }
+
+  .unavailable .play {
+    opacity: 0.5;
+  }
+
+  footer {
+    margin-top: 3rem;
+    text-align: center;
+    animation: arrive 900ms 220ms ease-out both;
+  }
+
+  footer p {
+    margin: 1.2rem 0 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-style: italic;
+  }
+
+  .waveform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 1.5rem;
+  }
+
+  .waveform span {
+    width: 2px;
+    height: 25%;
+    border-radius: 1rem;
+    background: #d5b47b;
+  }
+
+  .waveform span:nth-child(4n + 2) {
+    height: 55%;
+  }
+  .waveform span:nth-child(4n + 3) {
+    height: 90%;
+  }
+  .waveform span:nth-child(4n) {
+    height: 40%;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .collection {
+      padding-top: 5rem;
+    }
+    .record {
+      width: 12rem;
+    }
+    .track {
+      padding: 1rem 1.15rem;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(html) {
+      background: #172b28;
+    }
+    :global(body) {
+      --ink: #f1e9d9;
+      --muted: #c1cbbf;
+      --card: #223b36;
+      --edge: #3b554c;
+      --gold: #d5b47b;
+      background-color: #172b28;
+    }
+    .track-emoji {
+      background: var(--emoji-bg-dark);
+    }
+    a.track:focus-visible {
+      outline-color: #d5b47b;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
