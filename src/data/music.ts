@@ -41,7 +41,7 @@ export const littleConnections: MusicCollection = {
       emoji: '🧭',
       color: '#e2e8e4',
       darkColor: '#405650',
-      url: null,
+      url: 'https://www.youtube.com/watch?v=97JMs8hE-a8',
     },
   ],
 }
