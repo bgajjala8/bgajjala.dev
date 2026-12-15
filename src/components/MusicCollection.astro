@@ -41,13 +41,18 @@ const { collection } = Astro.props
       <ul class="tracks" aria-label="Music collection">
         {
           collection.tracks.map((track) => {
-            const Card = track.url ? 'a' : 'div'
+            const Card = track.songs.length ? 'a' : 'div'
             return (
               <li>
                 <Card
-                  class:list={['track', { unavailable: !track.url }]}
-                  href={track.url || undefined}
-                  aria-disabled={!track.url ? 'true' : undefined}
+                  class:list={['track', { unavailable: !track.songs.length }]}
+                  href={track.songs[0]?.url}
+                  data-song-urls={
+                    track.songs.length
+                      ? JSON.stringify(track.songs.map((song) => song.url))
+                      : undefined
+                  }
+                  aria-disabled={!track.songs.length ? 'true' : undefined}
                   style={`--emoji-bg: ${track.color}; --emoji-bg-dark: ${track.darkColor}`}
                 >
                   <span class="track-emoji" aria-hidden="true">
@@ -56,7 +61,7 @@ const { collection } = Astro.props
                   <span class="track-copy">
                     <span class="track-label">{track.label}</span>
                     <span class="track-title">{track.title}</span>
-                    {!track.url && (
+                    {!track.songs.length && (
                       <span class="availability">Link coming soon</span>
                     )}
                   </span>
@@ -85,6 +90,25 @@ const { collection } = Astro.props
     </main>
   </body>
 </html>
+
+<script>
+  document
+    .querySelectorAll<HTMLAnchorElement>('a[data-song-urls]')
+    .forEach((link) => {
+      const data = link.dataset.songUrls
+      if (!data) throw new Error('Missing song URLs')
+      const urls: string[] = JSON.parse(data)
+
+      const chooseSong = () => {
+        link.href = urls[Math.floor(Math.random() * urls.length)]
+      }
+
+      link.addEventListener('click', chooseSong)
+      link.addEventListener('auxclick', (event) => {
+        if (event.button === 1) chooseSong()
+      })
+    })
+</script>
 
 <style>
   :global(*) {

@@ -4,7 +4,7 @@ export interface MusicTrack {
   emoji: string
   color: string
   darkColor: string
-  url: string | null
+  songs: { url: string }[]
 }
 
 export interface MusicCollection {
@@ -25,7 +25,7 @@ export const littleConnections: MusicCollection = {
       emoji: '🌤️',
       color: '#e5e9d8',
       darkColor: '#405346',
-      url: null,
+      songs: [{ url: 'https://www.youtube.com/watch?v=ZMJflf5IrZs' }],
     },
     {
       label: 'TRACK 02',
@@ -33,7 +33,10 @@ export const littleConnections: MusicCollection = {
       emoji: '🌻',
       color: '#f1e4c9',
       darkColor: '#5d4d36',
-      url: null,
+      songs: [
+        { url: 'https://www.youtube.com/watch?v=WJtmZ4LUq8c' },
+        { url: 'https://www.youtube.com/watch?v=FAv7ox6SbZ8' },
+      ],
     },
     {
       label: 'TRACK 03',
@@ -41,7 +44,7 @@ export const littleConnections: MusicCollection = {
       emoji: '🧭',
       color: '#e2e8e4',
       darkColor: '#405650',
-      url: 'https://www.youtube.com/watch?v=97JMs8hE-a8',
+      songs: [{ url: 'https://www.youtube.com/watch?v=97JMs8hE-a8' }],
     },
   ],
 }
