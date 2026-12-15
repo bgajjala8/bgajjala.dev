@@ -67,7 +67,9 @@ export default defineConfig({
     }),
     mdx(),
     react(),
-    sitemap(),
+    sitemap({
+      filter: (page) => new URL(page).pathname.replace(/\/$/, '') !== '/m',
+    }),
     icon(),
   ],
   vite: {
